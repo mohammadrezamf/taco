@@ -13,7 +13,7 @@ import java.util.Date;
 import java.util.List;
 
 @Data
-public class TacoOrder implements Serializable {
+public class  TacoOrder implements Serializable {
 
 
     private static final long serialVersionUID = 1L;
