@@ -1,6 +1,7 @@
 package com.example.taco_cload;
 
 
+import com.example.taco_cload.data.OrderRepository;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
@@ -18,8 +19,15 @@ import org.springframework.web.bind.support.SessionStatus;
 public class OrderController {
 
 
+    private OrderRepository orderRepo;
+
+
+    public OrderController(OrderRepository orderRepo) {
+        this.orderRepo = orderRepo;
+    }
+
     @GetMapping("/current")
-    public String orderForm(){
+    public String orderForm() {
         return "orderForm";
     }
 
@@ -32,8 +40,8 @@ public class OrderController {
             return "orderForm";
         }
 
-
         log.info("Order submitted: {}", order);
+        orderRepo.save(order);
         sessionStatus.setComplete();
         return "redirect:/";
     }
